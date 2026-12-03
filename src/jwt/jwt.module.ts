@@ -7,7 +7,8 @@ import { JwtStrategy } from './jwt.strategy';
   imports: [
     JwtModule.register({
       secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: process.env.JWT_EXPIRATION },
+      // ponytail: env is plain string; jsonwebtoken types want ms.StringValue|number
+      signOptions: { expiresIn: process.env.JWT_EXPIRATION as unknown as number },
     }),
   ],
   providers: [JwtService, JwtStrategy],
